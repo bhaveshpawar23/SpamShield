@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SpamShield</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">SPAM<span>SHIELD</span><small>v1.0</small></div>
+      <nav>
+        <a href="#detector">Detector</a><a href="#dataset">Dataset</a
+        ><a href="#metrics">Metrics</a><a href="#model">Model</a>
+      </nav>
+      <div class="online">● SYSTEM ONLINE</div>
+    </header>
+    <main>
+      <section class="hero">
+        <label>MACHINE LEARNING / TEXT CLASSIFICATION</label>
+        <h1>Message <span>Intelligence</span></h1>
+        <p>Analyze a message and determine whether it is Spam or Normal.</p>
+      </section>
+      <section class="box" id="detector">
+        <div class="bar">
+          <b>01 / MESSAGE ANALYZER</b><span>● NAIVE BAYES</span>
+        </div>
+        <div class="pad">
+          <div class="label">
+            <span>INPUT_MESSAGE</span><span id="chars">0 CHARS</span>
+          </div>
+          <textarea
+            id="message"
+            placeholder="Enter a message for analysis..."
+          ></textarea>
+          <div class="actions">
+            <span>TF-IDF VECTORIZATION ENABLED</span
+            ><button id="analyze">ANALYZE →</button>
+          </div>
+        </div>
+        <div id="result" class="empty">
+          <div class="symbol">+</div>
+          <div>
+            <b>AWAITING INPUT</b>
+            <p>Enter a message above to start classification.</p>
+          </div>
+        </div>
+      </section>
+      <section class="stats">
+        <div>
+          <label>DATASET</label><b id="total">--</b><small>TOTAL</small>
+        </div>
+        <div>
+          <label class="red">SPAM</label><b id="spam">--</b
+          ><small>FLAGGED</small>
+        </div>
+        <div>
+          <label class="green">NORMAL</label><b id="normal">--</b
+          ><small>VALID</small>
+        </div>
+        <div>
+          <label class="purple">MODEL</label><b>NB</b><small>CLASSIFIER</small>
+        </div>
+      </section>
+      <section id="dataset" class="section">
+        <div class="head">
+          <div>
+            <label>02 / DATA</label>
+            <h2>Training Dataset</h2>
+            <p>Messages available to the classifier.</p>
+          </div>
+          <input id="search" placeholder="/ Search records..." />
+        </div>
+        <div class="box">
+          <div class="tabletop">DATASET PREVIEW <span id="count"></span></div>
+          <div class="tablewrap">
+            <table id="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>LABEL</th>
+                  <th>MESSAGE</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="metrics" class="section">
+        <div class="head">
+          <div>
+            <label>03 / EVALUATION</label>
+            <h2>Model Performance</h2>
+            <p>Metrics calculated on the held-out test set.</p>
+          </div>
+        </div>
+        <div class="metrics">
+          <div><span>ACCURACY</span><b id="accuracy">--</b></div>
+          <div><span>PRECISION</span><b id="precision">--</b></div>
+          <div><span>RECALL</span><b id="recall">--</b></div>
+          <div><span>F1-SCORE</span><b id="f1">--</b></div>
+        </div>
+        <div class="cm">
+          <b>CONFUSION MATRIX</b>
+          <div class="cmgrid">
+            <span></span><span>PRED NORMAL</span><span>PRED SPAM</span
+            ><span>ACTUAL NORMAL</span><i id="cm00">--</i><i id="cm01">--</i
+            ><span>ACTUAL SPAM</span><i id="cm10">--</i><i id="cm11">--</i>
+          </div>
+        </div>
+      </section>
+      <section id="model" class="section">
+        <div class="head">
+          <div>
+            <label>04 / MODEL</label>
+            <h2>Classification Pipeline</h2>
+            <p>How text becomes a prediction.</p>
+          </div>
+        </div>
+        <div class="pipeline">
+          <div>01<strong>MESSAGE</strong><small>RAW TEXT</small></div>
+          <i>→</i>
+          <div>02<strong>TF-IDF</strong><small>FEATURES</small></div>
+          <i>→</i>
+          <div>03<strong>NAIVE BAYES</strong><small>CLASSIFIER</small></div>
+          <i>→</i>
+          <div>04<strong>RESULT</strong><small>SPAM / NORMAL</small></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      SPAMSHIELD / MACHINE LEARNING PROJECT<span
+        >TF-IDF + MULTINOMIAL NAIVE BAYES</span
+      >
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
